@@ -1,0 +1,363 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Mock stand-in for the NLST CSV that proc import reads in the original (5 rows, same column names) */
+4          data nlst_data;
+5            infile datalines dsd truncover;
+6            input dataset_version :$10. pid gender race cigsmok age scr_days0 scr_days1 scr_days2 scr_iso0 scr_iso1 scr_iso2 can_scr canc_free_days canc_rpt_link cancyr candx_days de_grade de_stag de_stag_7thed de_type lesionsize
+7                  loccar loclhil loclin locllow loclmsb loclup locmed locoth locrhil locrlow locrmid locrmsb locrup locunk;
+8          datalines;
+14         ;
+15         run;
+NOTE: DATA WORK.NLST_DATA
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.NLST_DATA has 5 observations and 36 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16
+17         Proc format;
+18
+19         * Gender;
+20         value gender_fmt
+21           1 = "Male"
+22           2 = "Female";
+23
+24         * Race;
+25         value race_fmt
+26           1 = "White"
+27           2 = "Black or African-American"
+28           3 = "Asian"
+29           4 = "American Indian or Alaskan Native"
+30           5 = "Native Hawaiian or Other Pacific Islander"
+31           6 = "More than one race"
+32           7 = "Participant refused to answer"
+33           95 = "Missing data form - form is not expected to ever be completed"
+34           96 = "Missing - no response"
+35           98 = "Missing - form was submitted and the answer was left blank"
+36           99 = "Unknown/ decline to answer";
+37
+38         * Smoking status at T0;
+39         value cigsmok_fmt
+40           0 = "Former"
+41           1 = "Current";
+42
+43         * Days since randomization at time of screening (for T0, T1, and T2 exams);
+44         value scr_days_fmt
+45           .E = "Screen date after lung cancer diagnosis"
+46           .N = "No screen date on record"
+47           .W = "Wrong Screen Administered";
+48
+49         * Result of isolation screen (for T0, T1, and T2 exams);
+50         value scr_iso_fmt
+51           1 = "Negative screen, no significant abnormalities"
+52           2 = "Negative screen, minor abnormalities not suspicious for lung cancer"
+53           3 = "Negative screen, significant abnormalities not suspicious for lung cancer"
+54           4 = "Positive, Change Unspecified, nodule(s) >= 4 mm or enlarging nodule(s), mass(es), other non-specific abnormalities suspicious for lung cancer"
+55           10 = "Inadequate Image"
+56           11 = "Not Compliant - Left Study"
+57           13 = "Not Expected - Cancer before screening window"
+58           14 = "Not Expected - Death before screening window"
+59           15 = "Not Compliant - Refused a screen"
+60           17 = "Not Compliant - Wrong Screen"
+61           23 = "Not Expected - Cancer in screening window"
+62           24 = "Not Expected - Death in screening window"
+63           95 = "Not Compliant - Erroneous Report of Lung Cancer Before Screen (LSS Only)"
+64           97 = "Not Compliant - Form Not Submitted, Window Closed";
+65
+66         * Result of screen associated with the first confirmed lung cancer diagnosis;
+67         value can_scr_fmt
+68           0 = "No Cancer"
+69           1 = "Positive Screen"
+70           2 = "Negative Screen"
+71           3 = "Missed Screen"
+72           4 = "Post Screening";
+73
+74         * Is the diagnosis of lung cancer associated with a positive screen?;
+75         value canc_rpt_link_fmt
+76           0 = "No"
+77           1 = "Yes";
+78
+79         * Study year associated with first confirmed lung cancer;
+80         value cancyr_fmt
+81           .N = "Not Applicable"
+82           0 = "T0"
+83           1 = "T1"
+84           2 = "T2"
+85           3 = "T3"
+86           4 = "T4"
+87           5 = "T5"
+88           6 = "T6"
+89           7 = "T7";
+90
+91         * Lung cancer grade;
+92         value de_grade_fmt
+93           .N = "Not Applicable"
+94           1 = "Grade Cannot Be Assessed (GX)"
+95           2 = "Well Differentiated (G1)"
+96           3 = "Moderately Differentiated (G2)"
+97           4 = "Poorly Differentiated (G3)"
+98           5 = "Undifferentiated (G4)"
+99           6 = "Unspecified in Pathology Report"
+100          8 = "Unknown"
+101          9 = "Missing";
+102
+103        * Lung cancer Stage (AJCC 6);
+104        value de_stag_fmt
+105          .M = "Missing"
+106          .N = "Not Applicable"
+107          110 = "Stage IA"
+108          120 = "Stage IB"
+109          210 = "Stage IIA"
+110          220 = "Stage IIB"
+111          310 = "Stage IIIA"
+112          320 = "Stage IIIB"
+113          400 = "Stage IV"
+114          888 = "TNM not available"
+115          900 = "Occult Carcinoma"
+116          994 = "Carcinoid, cannot be assessed"
+117          999 = "Unknown, cannot be assessed";
+118
+119
+120        * Gender;
+121        value gender_fmt
+122          1 = "Male"
+123          2 = "Female";
+124
+125        * Race;
+126        value race_fmt
+127          1 = "White"
+128          2 = "Black or African-American"
+129          3 = "Asian"
+130          4 = "American Indian or Alaskan Native"
+131          5 = "Native Hawaiian or Other Pacific Islander"
+132          6 = "More than one race"
+133          7 = "Participant refused to answer"
+134          95 = "Missing data form - form is not expected to ever be completed"
+135          96 = "Missing - no response"
+136          98 = "Missing - form was submitted and the answer was left blank"
+137          99 = "Unknown/ decline to answer";
+138
+139        * Smoking status at T0;
+140        value cigsmok_fmt
+141          0 = "Former"
+142          1 = "Current";
+143
+144        * Days since randomization at time of screening (for T0, T1, and T2 exams);
+145        value scr_days_fmt
+146          .E = "Screen date after lung cancer diagnosis"
+147          .N = "No screen date on record"
+148          .W = "Wrong Screen Administered";
+149
+150        * Result of isolation screen (for T0, T1, and T2 exams);
+151        value scr_iso_fmt
+152          1 = "Negative screen, no significant abnormalities"
+153          2 = "Negative screen, minor abnormalities not suspicious for lung cancer"
+154          3 = "Negative screen, significant abnormalities not suspicious for lung cancer"
+155          4 = "Positive, Change Unspecified, nodule(s) >= 4 mm or enlarging nodule(s), mass(es), other non-specific abnormalities suspicious for lung cancer"
+156          10 = "Inadequate Image"
+157          11 = "Not Compliant - Left Study"
+158          13 = "Not Expected - Cancer before screening window"
+159          14 = "Not Expected - Death before screening window"
+160          15 = "Not Compliant - Refused a screen"
+161          17 = "Not Compliant - Wrong Screen"
+162          23 = "Not Expected - Cancer in screening window"
+163          24 = "Not Expected - Death in screening window"
+164          95 = "Not Compliant - Erroneous Report of Lung Cancer Before Screen (LSS Only)"
+165          97 = "Not Compliant - Form Not Submitted, Window Closed";
+166
+167        * Result of screen associated with the first confirmed lung cancer diagnosis;
+168        value can_scr_fmt
+169          0 = "No Cancer"
+170          1 = "Positive Screen"
+171          2 = "Negative Screen"
+172          3 = "Missed Screen"
+173          4 = "Post Screening";
+174
+175        * Is the diagnosis of lung cancer associated with a positive screen?;
+176        value canc_rpt_link_fmt
+177          0 = "No"
+178          1 = "Yes";
+179
+180        * Study year associated with first confirmed lung cancer;
+181        value cancyr_fmt
+182          .N = "Not Applicable"
+183          0 = "T0"
+184          1 = "T1"
+185          2 = "T2"
+186          3 = "T3"
+187          4 = "T4"
+188          5 = "T5"
+189          6 = "T6"
+190          7 = "T7";
+191
+192        * Lung cancer grade;
+193        value de_grade_fmt
+194          .N = "Not Applicable"
+195          1 = "Grade Cannot Be Assessed (GX)"
+196          2 = "Well Differentiated (G1)"
+197          3 = "Moderately Differentiated (G2)"
+198          4 = "Poorly Differentiated (G3)"
+199          5 = "Undifferentiated (G4)"
+200          6 = "Unspecified in Pathology Report"
+201          8 = "Unknown"
+202          9 = "Missing";
+203
+204        * Lung cancer Stage (AJCC 6);
+205        value de_stag_fmt
+206          .M = "Missing"
+207          .N = "Not Applicable"
+208          110 = "Stage IA"
+209          120 = "Stage IB"
+210          210 = "Stage IIA"
+211          220 = "Stage IIB"
+212          310 = "Stage IIIA"
+213          320 = "Stage IIIB"
+214          400 = "Stage IV"
+215          888 = "TNM not available"
+216          900 = "Occult Carcinoma"
+217          994 = "Carcinoid, cannot be assessed"
+218          999 = "Unknown, cannot be assessed";
+219
+220        * AJCC 7th edition stage;
+221        value de_stag_7thed_fmt
+222          .M = "Missing"
+223          .N = "Not Applicable"
+224          110 = "Stage IA"
+225          120 = "Stage IB"
+226          210 = "Stage IIA"
+227          220 = "Stage IIB"
+228          310 = "Stage IIIA"
+229          320 = "Stage IIIB"
+230           400 = "Stage IV"
+231          900 = "Occult Carcinoma"
+232          999 = "Unknown, cannot be assessed";
+233
+234        * Lung cancer type from ICD-O-3 morphology;
+235        value de_type_fmt
+236          .M = "Missing"
+237          .N = "Not Applicable";
+238
+239        * Tumor location variables;
+240        value tumor_loc_fmt
+241          .N = "Not Applicable"
+242          0 = "No"
+243          1 = "Yes";
+244
+245        run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT gender_fmt defined (2 ranges).
+NOTE: FORMAT race_fmt defined (11 ranges).
+NOTE: FORMAT cigsmok_fmt defined (2 ranges).
+NOTE: FORMAT scr_days_fmt defined (3 ranges).
+NOTE: FORMAT scr_iso_fmt defined (14 ranges).
+NOTE: FORMAT can_scr_fmt defined (5 ranges).
+NOTE: FORMAT canc_rpt_link_fmt defined (2 ranges).
+NOTE: FORMAT cancyr_fmt defined (9 ranges).
+NOTE: FORMAT de_grade_fmt defined (9 ranges).
+NOTE: FORMAT de_stag_fmt defined (13 ranges).
+NOTE: FORMAT gender_fmt defined (2 ranges).
+NOTE: FORMAT race_fmt defined (11 ranges).
+NOTE: FORMAT cigsmok_fmt defined (2 ranges).
+NOTE: FORMAT scr_days_fmt defined (3 ranges).
+NOTE: FORMAT scr_iso_fmt defined (14 ranges).
+NOTE: FORMAT can_scr_fmt defined (5 ranges).
+NOTE: FORMAT canc_rpt_link_fmt defined (2 ranges).
+NOTE: FORMAT cancyr_fmt defined (9 ranges).
+NOTE: FORMAT de_grade_fmt defined (9 ranges).
+NOTE: FORMAT de_stag_fmt defined (13 ranges).
+NOTE: FORMAT de_stag_7thed_fmt defined (11 ranges).
+NOTE: FORMAT de_type_fmt defined (2 ranges).
+NOTE: FORMAT tumor_loc_fmt defined (3 ranges).
+246
+247        data nlst_data_formatted;
+248            set nlst_data;
+249
+250            * Apply formats;
+251            format gender gender_fmt.
+252                  race race_fmt.
+253                  cigsmok cigsmok_fmt.
+254                  scr_days0 scr_days_fmt.
+255                  scr_days1 scr_days_fmt.
+256                  scr_days2 scr_days_fmt.
+257                  scr_iso0 scr_iso_fmt.
+258                  scr_iso1 scr_iso_fmt.
+259                  scr_iso2 scr_iso_fmt.
+260                  can_scr can_scr_fmt.
+261                  canc_rpt_link canc_rpt_link_fmt.
+262                  cancyr cancyr_fmt.
+263                  de_grade de_grade_fmt.
+264                  de_stag de_stag_fmt.
+265                  de_stag_7thed de_stag_7thed_fmt.
+266                  de_type de_type_fmt.
+267                  loccar tumor_loc_fmt.
+268                  loclhil tumor_loc_fmt.
+269                  loclin tumor_loc_fmt.
+270                  locllow tumor_loc_fmt.
+271                  loclmsb tumor_loc_fmt.
+272                  loclup tumor_loc_fmt.
+273                  locmed tumor_loc_fmt.
+274                  locoth tumor_loc_fmt.
+275                  locrhil tumor_loc_fmt.
+276                  locrlow tumor_loc_fmt.
+277                  locrmid tumor_loc_fmt.
+278                  locrmsb tumor_loc_fmt.
+279                  locrup tumor_loc_fmt.
+280                  locunk tumor_loc_fmt.;
+281
+282            * Apply labels;
+283            label dataset_version = 'Date Stamp for Datasets'
+284                  pid = 'Participant Identifier'
+285                  age = 'Age at randomization (years)'
+286                  gender = 'Gender'
+287                  race = 'Race'
+288                  cigsmok = 'Smoking status at T0'
+289                  scr_days0 = 'Days since randomization at T0 screening'
+290                  scr_days1 = 'Days since randomization at T1 screening'
+291                  scr_days2 = 'Days since randomization at T2 screening'
+292                  scr_iso0 = 'Result of T0 isolation screen'
+293                  scr_iso1 = 'Result of T1 isolation screen'
+294                  scr_iso2 = 'Result of T2 isolation screen'
+295                  can_scr = 'Result of screen associated with lung cancer diagnosis'
+296                  canc_free_days = 'Days to last known cancer-free status'
+297                  canc_rpt_link = 'Diagnosis of lung cancer associated with positive screen'
+298                  cancyr = 'Study year associated with first confirmed lung cancer'
+299                  candx_days = 'Days from randomization to lung cancer diagnosis'
+300                  de_grade = 'Lung cancer grade'
+301                  de_stag = 'Lung cancer Stage (AJCC 6)'
+302                  de_stag_7thed = 'AJCC 7th edition stage'
+303                  de_type = 'Lung cancer type from ICD-O-3 morphology'
+304                  lesionsize = 'Pathology lesion size of tumor in millimeters'
+305                  loccar = 'Cancer in Carina'
+306                  loclhil = 'Cancer in Left Hilum'
+307                  loclin = 'Cancer in Lingula'
+308                  locllow = 'Cancer in Left lower lobe'
+309                  loclmsb = 'Cancer in Left main stem bronchus'
+310                  loclup = 'Cancer in Left upper lobe'
+311                  locmed = 'Cancer in Mediastinum'
+312                  locoth = 'Cancer in Other Location'
+313                  locrhil = 'Cancer in Right Hilum'
+314                  locrlow = 'Cancer in Right lower lobe'
+315                  locrmid = 'Cancer in Right middle lobe'
+316                  locrmsb = 'Cancer in Right main stem bronchus'
+317                  locrup = 'Cancer in Right upper lobe'
+318                  locunk = 'Cancer in Unknown location';
+319        run;
+NOTE: DATA WORK.NLST_DATA_FORMATTED
+
+
+NOTE: There were 5 observations read from the data set WORK.NLST_DATA.
+NOTE: The data set WORK.NLST_DATA_FORMATTED has 5 observations and 36 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+320
+321        proc print data=nlst_data_formatted label;
+322          var pid gender race cigsmok scr_days1 scr_iso0 de_stag;
+323        run;
+NOTE: PROC PRINT data=WORK.NLST_DATA_FORMATTED
+
+NOTE: PROC PRINT completed: 5 observations printed, 7 variables

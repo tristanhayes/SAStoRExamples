@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_import_format",
+  "source_file": "import_format.sas",
+  "source_blob_sha": "40a8723707df6e2961151c815e03c47d9abeb1d5",
+  "source_commit": "8eb4168e880e1897bac2a215cb63cc2e28d83933",
+  "notes": "PROC FORMAT definitions and the label/format DATA step from import_format.sas; proc import replaced by a 5-row inline sample with the NLST column names, output libname replaced by WORK, incomplete first duplicate of de_stag_7thed_fmt omitted (the complete definition later in the file is used), PROC PRINT added to show formatted values."
+}

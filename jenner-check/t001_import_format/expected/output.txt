@@ -1,0 +1,32 @@
+                                                   The Jenner System             13:18 Saturday, November 28, 2026     1
+
+                                                                 Smoking
+       Participant                                                status             Days since randomization at T1
+Obs     Identifier    Gender                             Race     at T0                                   screening
+
+ 1         1001         Male                            White     Former                                        365
+ 2         1002       Female        Black or African-American    Current                  Wrong Screen Administered
+ 3         1003         Male                            Asian    Current                                        380
+ 4         1004       Female    Participant refused to answer     Former                                        350
+ 5         1005         Male       Unknown/ decline to answer    Current                   No screen date on record
+
+
+
+Obs                                                                                                                    Result of T0 isolation screen
+
+ 1                                                                                                     Negative screen, no significant abnormalities
+ 2                                                                               Negative screen, minor abnormalities not suspicious for lung cancer
+ 3     Positive, Change Unspecified, nodule(s) >= 4 mm or enlarging nodule(s), mass(es), other non-specific abnormalities suspicious for lung cancer
+ 4                                                                         Negative screen, significant abnormalities not suspicious for lung cancer
+ 5                                                                                                                                  Inadequate Image
+
+
+         Lung cancer
+Obs    Stage (AJCC 6)
+
+ 1     Not Applicable
+ 2           Stage IA
+ 3         Stage IIIB
+ 4     Not Applicable
+ 5           Stage IV
+
